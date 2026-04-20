@@ -1,0 +1,38 @@
+/**
+ * {{pascalCase name}} Template Configuration
+ *
+ * Color palette and typography constants for the {{label}} template.
+ */
+
+import type { TemplatePalette, TemplateFonts } from '@/lib/template-config-schema';
+
+// ── Color Palette ─────────────────────────────────────────────────────────────
+
+export const PALETTE: TemplatePalette = {
+  bg: '{{palette.bg}}',
+  primary: '{{palette.primary}}',
+  accent: '{{palette.accent}}',
+  text: '{{palette.text}}',
+};
+
+// Derived colors for easier use
+export const BG = PALETTE.bg;
+export const PRIMARY = PALETTE.primary;
+export const ACCENT = PALETTE.accent;
+export const TEXT = PALETTE.text;
+
+// Semi-transparent variants
+export const PRIMARY_DIM = `${PALETTE.primary}40`;  // 25% opacity
+export const ACCENT_DIM = `${PALETTE.accent}40`;
+export const TEXT_DIM = `${PALETTE.text}80`;        // 50% opacity
+
+// ── Typography ────────────────────────────────────────────────────────────────
+
+export const FONTS: TemplateFonts = {
+  heading: '{{fonts.heading}}',
+  body: '{{fonts.body}}',
+  {{#if fonts.accent}}
+  accent: '{{fonts.accent}}',
+  {{/if}}
+  googleFontsUrl: '{{fonts.googleFontsUrl}}',
+};

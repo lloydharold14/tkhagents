@@ -1,0 +1,32 @@
+/**
+ * Decorative dividers and ornaments for {{pascalCase name}} template
+ */
+
+import { Sparkles } from 'lucide-react';
+import { PRIMARY, ACCENT, PRIMARY_DIM } from '../config';
+
+export function Divider() {
+  return (
+    <div className="flex items-center justify-center gap-3 my-6">
+      <div
+        className="flex-1 h-px"
+        style={{ background: `linear-gradient(to right, transparent, ${PRIMARY}40)` }}
+      />
+      <Sparkles className="w-4 h-4" style={{ color: PRIMARY, opacity: 0.6 }} />
+      <div
+        className="flex-1 h-px"
+        style={{ background: `linear-gradient(to left, transparent, ${PRIMARY}40)` }}
+      />
+    </div>
+  );
+}
+
+export function Ornament() {
+  return (
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="6" fill={PRIMARY} opacity="0.4" />
+      <circle cx="20" cy="20" r="12" fill="none" stroke={PRIMARY} strokeWidth="0.5" opacity="0.3" />
+      <circle cx="20" cy="20" r="2" fill={ACCENT} />
+    </svg>
+  );
+}

@@ -1,0 +1,26 @@
+import React from 'react';
+import { StandardHero } from '@/components/templates/shared/sections/standard-hero';
+import type { PublicCelebration } from '@/components/templates/shared/types';
+import { PALETTE, FONTS } from '../config';
+{{#if includeDividers}}
+import { Ornament } from '../components/dividers';
+{{/if}}
+
+interface HeroSectionProps {
+  celebration: PublicCelebration;
+  editMode?: boolean;
+}
+
+export function HeroSection({ celebration, editMode }: HeroSectionProps) {
+  return (
+    <StandardHero
+      variant="{{heroVariant}}"
+      celebration={celebration}
+      palette={PALETTE}
+      fonts={FONTS}
+      {{#if includeDividers}}
+      ornament={<Ornament />}
+      {{/if}}
+    />
+  );
+}

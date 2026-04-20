@@ -1,0 +1,167 @@
+'use client';
+
+import React from 'react';
+import type { PublicCelebrationData } from '@/components/templates/shared/types';
+import { useTemplateSections } from '@/hooks/use-template-sections';
+import { EditableSection } from '@/components/editor/editable-section';
+import { showGuestSection } from '@/components/templates/shared/guest-section-visibility';
+
+// Sections
+import { HeroSection } from './sections/hero';
+{{#if includeStory}}
+import { StorySection as CustomStorySection } from './sections/story';
+{{/if}}
+{{#if includeSessions}}
+import { SessionsSection } from './sections/sessions';
+{{/if}}
+{{#if includeProgram}}
+import { ProgramSection } from './sections/program';
+{{/if}}
+{{#if includeRsvp}}
+import { RsvpSection } from './sections/rsvp';
+{{/if}}
+{{#if includeFeatures}}
+import { FeaturesSection } from './sections/features';
+{{/if}}
+
+// Shared components
+{{#if includeGallery}}
+import { LiveGallerySection } from '@/components/templates/shared/live-gallery-section';
+{{/if}}
+import { ShareBar } from '@/components/templates/shared/share-bar';
+import { GuestBrandAttribution } from '@/components/templates/shared/guest-brand-attribution';
+import { GuestSectionJumpNav } from '@/components/templates/shared/guest-section-jump-nav';
+
+// Configuration & components
+import { PALETTE, FONTS } from './config';
+{{#if includeDividers}}
+import { Divider } from './components/dividers';
+{{/if}}
+
+export function {{pascalCase name}}Template(props: PublicCelebrationData) {
+  const { celebration, sessions, storyBlocks, galleryPhotos, hiddenSections, editMode, guestRoute } = props;
+  const { shouldRender } = useTemplateSections(hiddenSections, editMode);
+
+  return (
+    <div style={{ background: PALETTE.bg, color: PALETTE.text }}>
+      {/* Guest navigation (only on guest route) */}
+      {guestRoute && <GuestSectionJumpNav hiddenSections={hiddenSections} />}
+
+      {/* Hero Section */}
+      {shouldRender('hero') && (
+        <EditableSection
+          id="hero"
+          label="Hero Section"
+          editMode={editMode}
+          guestAnchor="hero"
+          guestRoute={guestRoute}
+        >
+          <HeroSection celebration={celebration} editMode={editMode} />
+        </EditableSection>
+      )}
+
+      {{#if includeStory}}
+      {/* Story Section */}
+      {shouldRender('story', storyBlocks.length > 0) && (
+        <EditableSection
+          id="story"
+          label="Story"
+          editMode={editMode}
+          guestAnchor="story"
+          guestRoute={guestRoute}
+        >
+          <CustomStorySection celebration={celebration} storyBlocks={storyBlocks} editMode={editMode} />
+        </EditableSection>
+      )}
+      {{/if}}
+
+      {{#if includeSessions}}
+      {/* Sessions Section */}
+      {shouldRender('sessions', sessions.length > 0) && (
+        <EditableSection
+          id="sessions"
+          label="Sessions"
+          editMode={editMode}
+          guestAnchor="sessions"
+          guestRoute={guestRoute}
+        >
+          <SessionsSection sessions={sessions} />
+        </EditableSection>
+      )}
+      {{/if}}
+
+      {{#if includeProgram}}
+      {/* Program Section */}
+      {shouldRender('program', props.programItems.length > 0) && (
+        <EditableSection
+          id="program"
+          label="Program"
+          editMode={editMode}
+          guestAnchor="program"
+          guestRoute={guestRoute}
+        >
+          <ProgramSection programItems={props.programItems} />
+        </EditableSection>
+      )}
+      {{/if}}
+
+      {{#if includeRsvp}}
+      {/* RSVP Section */}
+      {shouldRender('rsvp') && (
+        <EditableSection
+          id="rsvp"
+          label="RSVP"
+          editMode={editMode}
+          guestAnchor="rsvp"
+          guestRoute={guestRoute}
+        >
+          <RsvpSection celebration={celebration} rsvpStats={props.rsvpStats} />
+        </EditableSection>
+      )}
+      {{/if}}
+
+      {{#if includeFeatures}}
+      {/* Features Section */}
+      {shouldRender('features') && (
+        <EditableSection
+          id="features"
+          label="Features"
+          editMode={editMode}
+          guestAnchor="features"
+          guestRoute={guestRoute}
+        >
+          <FeaturesSection {...props} />
+        </EditableSection>
+      )}
+      {{/if}}
+
+      {{#if includeGallery}}
+      {/* Live Gallery */}
+      {shouldRender('gallery', showGuestSection(hiddenSections, 'gallery')) && (
+        <EditableSection
+          id="gallery"
+          label="Gallery"
+          editMode={editMode}
+          guestAnchor="gallery"
+          guestRoute={guestRoute}
+        >
+          <LiveGallerySection
+            celebrationId={celebration.id}
+            photos={galleryPhotos}
+            palette={PALETTE}
+            fonts={FONTS}
+          />
+        </EditableSection>
+      )}
+      {{/if}}
+
+      {/* Share Bar & Attribution */}
+      {guestRoute && (
+        <>
+          <ShareBar celebration={celebration} palette={PALETTE} />
+          <GuestBrandAttribution palette={PALETTE} />
+        </>
+      )}
+    </div>
+  );
+}

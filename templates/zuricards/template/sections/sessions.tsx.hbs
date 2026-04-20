@@ -1,0 +1,26 @@
+import React from 'react';
+import { StandardSessions } from '@/components/templates/shared/sections/standard-sessions';
+import type { PublicSession } from '@/components/templates/shared/types';
+import { PALETTE, FONTS } from '../config';
+{{#if includeDividers}}
+import { Divider } from '../components/dividers';
+{{/if}}
+
+interface SessionsSectionProps {
+  sessions: PublicSession[];
+}
+
+export function SessionsSection({ sessions }: SessionsSectionProps) {
+  return (
+    <StandardSessions
+      variant="{{sessionsVariant}}"
+      sessions={sessions}
+      palette={PALETTE}
+      fonts={FONTS}
+      title="Sessions"
+      {{#if includeDividers}}
+      divider={<Divider />}
+      {{/if}}
+    />
+  );
+}

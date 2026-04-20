@@ -3,6 +3,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { generateDomainCommand } from './commands/generate-domain';
+import { generateTemplateCommand } from './commands/generate-template';
 import { deployCommand } from './commands/deploy';
 import { version } from '../package.json';
 
@@ -26,6 +27,12 @@ generate
   .option('--output <dir>', 'Output directory (defaults to backend/src/domains/<name>)')
   .option('--dry-run', 'Preview changes without writing files')
   .action(generateDomainCommand);
+
+generate
+  .command('template')
+  .description('Generate celebration template for ZuriCards')
+  .option('--project <name>', 'Project name (defaults to zuricards)', 'zuricards')
+  .action(generateTemplateCommand);
 
 // Deploy command
 program
