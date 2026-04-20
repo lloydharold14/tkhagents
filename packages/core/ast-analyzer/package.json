@@ -1,0 +1,19 @@
+{
+  "name": "@tkhagents/ast-analyzer",
+  "version": "0.1.0",
+  "description": "TypeScript AST analyzer for extracting NestJS patterns, React components, and code structures",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "typescript": "^5.4.5",
+    "glob": "^10.3.12"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7"
+  }
+}

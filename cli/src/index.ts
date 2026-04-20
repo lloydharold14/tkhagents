@@ -3,6 +3,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { generateDomainCommand } from './commands/generate-domain';
+import { deployCommand } from './commands/deploy';
 import { version } from '../package.json';
 
 const program = new Command();
@@ -26,15 +27,15 @@ generate
   .option('--dry-run', 'Preview changes without writing files')
   .action(generateDomainCommand);
 
-// Deploy command (placeholder)
+// Deploy command
 program
   .command('deploy')
   .argument('<stage>', 'Deployment stage (dev, staging, prod)')
   .description('Full-stack deployment orchestrator')
-  .action((stage: string) => {
-    console.log(chalk.yellow('⚠ Deploy command coming soon...'));
-    console.log(chalk.gray(`Stage: ${stage}`));
-  });
+  .option('--skip-tests', 'Skip running tests')
+  .option('--skip-verify', 'Skip post-deployment verification')
+  .option('--require-approval', 'Require manual approval before deployment')
+  .action(deployCommand);
 
 // i18n commands (placeholder)
 const i18n = program.command('i18n').description('Internationalization management');

@@ -89,7 +89,7 @@ export async function generateDomainCommand(
           },
         ]);
 
-        fields.push(fieldAnswers);
+        fields.push(fieldAnswers as FieldDefinition);
 
         const continuePrompt = await inquirer.prompt([
           {

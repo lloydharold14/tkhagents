@@ -4,7 +4,9 @@
   "private": true,
   "description": "TKH Tech Agents - Automated code generation and workflow orchestration for TKH Tech projects",
   "workspaces": [
-    "packages/*",
+    "packages/core/*",
+    "packages/conventions",
+    "packages/agents/*",
     "cli"
   ],
   "scripts": {

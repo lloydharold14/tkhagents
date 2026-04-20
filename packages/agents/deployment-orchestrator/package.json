@@ -1,0 +1,21 @@
+{
+  "name": "@tkhagents/deployment-orchestrator",
+  "version": "0.1.0",
+  "description": "Automated full-stack deployment orchestration for NestJS + Next.js + AWS CDK projects",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tkhagents/aws-helper": "^0.1.0",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.4.5"
+  }
+}
