@@ -1,0 +1,9 @@
+export interface {{pascalCase entity}} {
+  id: string;
+  userId: string;
+{{#each fields}}
+  {{name}}{{#if optional}}?{{/if}}: {{type}};
+{{/each}}
+  createdAt: string;
+  updatedAt: string;
+}

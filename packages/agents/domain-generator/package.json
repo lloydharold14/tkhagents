@@ -1,0 +1,21 @@
+{
+  "name": "@tkhagents/domain-generator",
+  "version": "0.1.0",
+  "description": "NestJS domain scaffolding agent",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tkhagents/template-engine": "^0.1.0",
+    "@tkhagents/git-helper": "^0.1.0",
+    "@tkhagents/conventions": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.4.5"
+  }
+}

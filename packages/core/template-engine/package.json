@@ -1,0 +1,21 @@
+{
+  "name": "@tkhagents/template-engine",
+  "version": "0.1.0",
+  "description": "Code generation template engine with Handlebars and Prettier",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8",
+    "prettier": "^3.2.5",
+    "change-case": "^5.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.4.5"
+  }
+}

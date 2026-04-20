@@ -1,0 +1,20 @@
+import { ApiProperty{{#if hasOptional}}, ApiPropertyOptional{{/if}} } from '@nestjs/swagger';
+import { IsString, IsNumber, IsBoolean, IsEmail, IsOptional, MinLength, MaxLength, Min, Max, IsEnum } from 'class-validator';
+
+export class Create{{pascalCase entity}}Dto {
+{{#each fields}}
+  {{#if optional}}@ApiPropertyOptional({{#if example}}{ example: '{{example}}' }{{/if}}){{else}}@ApiProperty({{#if example}}{ example: '{{example}}' }{{/if}}){{/if}}
+  {{#if optional}}@IsOptional(){{/if}}
+  {{#if (eq type 'string')}}@IsString(){{/if}}
+  {{#if (eq type 'number')}}@IsNumber(){{/if}}
+  {{#if (eq type 'boolean')}}@IsBoolean(){{/if}}
+  {{#if isEmail}}@IsEmail(){{/if}}
+  {{#if maxLength}}@MaxLength({{maxLength}}){{/if}}
+  {{#if minLength}}@MinLength({{minLength}}){{/if}}
+  {{#if max}}@Max({{max}}){{/if}}
+  {{#if min}}@Min({{min}}){{/if}}
+  {{#if enum}}@IsEnum({{enum}}){{/if}}
+  {{name}}{{#if optional}}?{{/if}}: {{type}};
+
+{{/each}}
+}

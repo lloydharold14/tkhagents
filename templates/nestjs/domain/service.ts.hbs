@@ -1,0 +1,67 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { DomainError } from '@tkhtechinc/domain-errors';
+import { {{pascalCase name}}Repository } from './{{kebabCase name}}.repository';
+import { Create{{pascalCase entity}}Dto } from './dto/create-{{kebabCase entity}}.dto';
+import { Update{{pascalCase entity}}Dto } from './dto/update-{{kebabCase entity}}.dto';
+import { {{pascalCase entity}} } from './{{kebabCase name}}.types';
+
+@Injectable()
+export class {{pascalCase name}}Service {
+  private readonly logger = new Logger({{pascalCase name}}Service.name);
+
+  constructor(private readonly repository: {{pascalCase name}}Repository) {}
+
+  async create(userId: string, dto: Create{{pascalCase entity}}Dto): Promise<{{pascalCase entity}}> {
+    this.logger.log(`Creating {{lowerCase entity}} for user ${userId}`);
+
+    const {{camelCase entity}} = await this.repository.create({
+      ...dto,
+      userId,
+    });
+
+    return {{camelCase entity}};
+  }
+
+  async list(userId: string): Promise<{{pascalCase entity}}[]> {
+    this.logger.log(`Listing {{lowerCase name}} for user ${userId}`);
+    return this.repository.findByUser(userId);
+  }
+
+  async getById(id: string, userId: string): Promise<{{pascalCase entity}}> {
+    const {{camelCase entity}} = await this.repository.findById(id);
+
+    if (!{{camelCase entity}}) {
+      throw DomainError.notFound('{{pascalCase entity}}', id);
+    }
+
+    // Authorization check
+    if ({{camelCase entity}}.userId !== userId) {
+      throw DomainError.forbidden('You do not have access to this {{lowerCase entity}}');
+    }
+
+    return {{camelCase entity}};
+  }
+
+  async update(id: string, userId: string, dto: Update{{pascalCase entity}}Dto): Promise<{{pascalCase entity}}> {
+    // Ensure entity exists and user has access
+    await this.getById(id, userId);
+
+    this.logger.log(`Updating {{lowerCase entity}} ${id}`);
+    await this.repository.update(id, dto);
+
+    const updated = await this.repository.findById(id);
+    if (!updated) {
+      throw DomainError.notFound('{{pascalCase entity}}', id);
+    }
+
+    return updated;
+  }
+
+  async delete(id: string, userId: string): Promise<void> {
+    // Ensure entity exists and user has access
+    await this.getById(id, userId);
+
+    this.logger.log(`Deleting {{lowerCase entity}} ${id}`);
+    await this.repository.delete(id);
+  }
+}

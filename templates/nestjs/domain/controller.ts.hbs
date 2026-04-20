@@ -1,0 +1,75 @@
+import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards } from '@nestjs/common';
+import { ApiTags, ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { JwtAuthGuard } from '@/domains/auth/guards/jwt-auth.guard';
+import { CurrentUser } from '@/domains/auth/decorators/current-user.decorator';
+import { {{pascalCase name}}Service } from './{{kebabCase name}}.service';
+import { Create{{pascalCase entity}}Dto } from './dto/create-{{kebabCase entity}}.dto';
+import { Update{{pascalCase entity}}Dto } from './dto/update-{{kebabCase entity}}.dto';
+import { {{pascalCase entity}} } from './{{kebabCase name}}.types';
+
+@ApiTags('{{kebabCase name}}')
+@Controller('api/v1/{{kebabCase name}}')
+export class {{pascalCase name}}Controller {
+  constructor(private readonly service: {{pascalCase name}}Service) {}
+
+  @UseGuards(JwtAuthGuard)
+  @Post()
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Create {{lowerCase entity}}' })
+  @ApiResponse({ status: 201, description: '{{pascalCase entity}} created successfully' })
+  async create(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: Create{{pascalCase entity}}Dto,
+  ): Promise<{{pascalCase entity}}> {
+    return this.service.create(user.userId, dto);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get()
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'List all {{lowerCase name}}' })
+  @ApiResponse({ status: 200, description: 'List of {{lowerCase name}}' })
+  async list(@CurrentUser() user: { userId: string }): Promise<{{pascalCase entity}}[]> {
+    return this.service.list(user.userId);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Get(':id')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Get {{lowerCase entity}} by ID' })
+  @ApiResponse({ status: 200, description: '{{pascalCase entity}} found' })
+  @ApiResponse({ status: 404, description: '{{pascalCase entity}} not found' })
+  async getById(
+    @Param('id') id: string,
+    @CurrentUser() user: { userId: string },
+  ): Promise<{{pascalCase entity}}> {
+    return this.service.getById(id, user.userId);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Put(':id')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Update {{lowerCase entity}}' })
+  @ApiResponse({ status: 200, description: '{{pascalCase entity}} updated successfully' })
+  @ApiResponse({ status: 404, description: '{{pascalCase entity}} not found' })
+  async update(
+    @Param('id') id: string,
+    @CurrentUser() user: { userId: string },
+    @Body() dto: Update{{pascalCase entity}}Dto,
+  ): Promise<{{pascalCase entity}}> {
+    return this.service.update(id, user.userId, dto);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Delete(':id')
+  @ApiBearerAuth('JWT')
+  @ApiOperation({ summary: 'Delete {{lowerCase entity}}' })
+  @ApiResponse({ status: 204, description: '{{pascalCase entity}} deleted successfully' })
+  @ApiResponse({ status: 404, description: '{{pascalCase entity}} not found' })
+  async delete(
+    @Param('id') id: string,
+    @CurrentUser() user: { userId: string },
+  ): Promise<void> {
+    return this.service.delete(id, user.userId);
+  }
+}

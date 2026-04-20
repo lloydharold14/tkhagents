@@ -1,0 +1,38 @@
+{
+  "project": "zuricards",
+  "conventions": {
+    "backend": {
+      "framework": "nestjs",
+      "domainPattern": "ddd",
+      "database": "dynamodb-single-table",
+      "auth": "@tkhtechinc/nest-auth"
+    },
+    "frontend": {
+      "framework": "nextjs",
+      "router": "app-router",
+      "ui": "shadcn"
+    },
+    "infrastructure": {
+      "iac": "aws-cdk",
+      "region": "ca-central-1"
+    }
+  },
+  "agents": {
+    "domainGenerator": {
+      "autoTests": true,
+      "createBranch": true,
+      "platformPackages": [
+        "@tkhtechinc/nest-auth",
+        "@tkhtechinc/domain-errors"
+      ]
+    },
+    "deploymentOrchestrator": {
+      "stages": ["dev", "staging", "prod"],
+      "requireApproval": {
+        "dev": false,
+        "staging": false,
+        "prod": true
+      }
+    }
+  }
+}

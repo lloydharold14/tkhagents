@@ -1,0 +1,15 @@
+{
+  "name": "@tkhagents/conventions",
+  "version": "0.1.0",
+  "description": "TKH Tech project conventions and patterns",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@tkhagents/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TKH Tech Agents - Automated code generation and workflow orchestration for TKH Tech projects",
+  "workspaces": [
+    "packages/*",
+    "cli"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint packages cli --ext .ts",
+    "format": "prettier --write \"**/*.{ts,json,md}\"",
+    "type-check": "tsc --build --force",
+    "clean": "rm -rf packages/*/dist cli/dist node_modules packages/*/node_modules cli/node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "@typescript-eslint/eslint-plugin": "^7.6.0",
+    "@typescript-eslint/parser": "^7.6.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tkhtechinc/tkhagents.git"
+  },
+  "keywords": [
+    "code-generation",
+    "nestjs",
+    "nextjs",
+    "aws-cdk",
+    "dynamodb",
+    "automation",
+    "agents",
+    "cli"
+  ],
+  "author": "TKH Tech Inc",
+  "license": "MIT"
+}
